@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NeonTyper - Cyberpunk Typing Challenge</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Audio -->
+    <audio id="bg-audio" loop preload="none">
+        <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_33843f9d3f.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Matrix Rain Canvas -->
+    <canvas id="matrix-rain"></canvas>
+
+    <!-- Intro Screen -->
+    <div id="intro-screen" class="active">
+        <div class="glass-modal">
+            <div class="badge">VishwaNova 2026 • Games</div>
+            <h1 class="glitch-title" data-text="NEON::TYPER">NEON::TYPER</h1>
+            <p class="tagline">How fast can your fingers <span class="neon-accent">hack the mainframe</span>?</p>
+            <div class="stats-preview">
+                <div class="stat-item">
+                    <span class="stat-value" id="high-score">0</span>
+                    <span class="stat-label">Best WPM</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="total-games">0</span>
+                    <span class="stat-label">Sessions</span>
+                </div>
+            </div>
+            <button id="start-btn" class="glow-btn">
+                <span class="btn-icon">⌨</span> JACK IN
+            </button>
+            <p class="audio-note">🔊 Audio will play on start</p>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen">
+        <!-- HUD -->
+        <div class="hud">
+            <div class="hud-item">
+                <span class="hud-label">WPM</span>
+                <span class="hud-value" id="wpm-display">0</span>
+            </div>
+            <div class="hud-item timer-item">
+                <span class="hud-label">TIME</span>
+                <span class="hud-value" id="timer-display">30</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">ACC</span>
+                <span class="hud-value" id="accuracy-display">100%</span>
+            </div>
+        </div>
+
+        <!-- Typing Area -->
+        <div class="typing-container">
+            <div class="word-display" id="word-display"></div>
+            <input type="text" id="type-input" class="type-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="start typing...">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Combo Counter -->
+        <div class="combo-display" id="combo-display">
+            <span class="combo-count" id="combo-count">0</span>
+            <span class="combo-label">COMBO</span>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen">
+        <div class="glass-modal results-modal">
+            <h2 class="results-title">SESSION COMPLETE</h2>
+            <div class="results-grid">
+                <div class="result-item glow-green">
+                    <span class="result-value" id="final-wpm">0</span>
+                    <span class="result-label">WPM</span>
+                </div>
+                <div class="result-item glow-cyan">
+                    <span class="result-value" id="final-accuracy">0%</span>
+                    <span class="result-label">Accuracy</span>
+                </div>
+                <div class="result-item glow-purple">
+                    <span class="result-value" id="final-words">0</span>
+                    <span class="result-label">Words</span>
+                </div>
+                <div class="result-item glow-orange">
+                    <span class="result-value" id="final-combo">0</span>
+                    <span class="result-label">Max Combo</span>
+                </div>
+            </div>
+            <div class="rank-display" id="rank-display">
+                <span class="rank-icon">🏆</span>
+                <span class="rank-text">NOVICE HACKER</span>
+            </div>
+            <button id="retry-btn" class="glow-btn">JACK IN AGAIN</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
